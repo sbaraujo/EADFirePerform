@@ -1,0 +1,8 @@
+{
+  "name": "UNIVERSYGMA EPCID",
+  "description": "Plataforma EAD Offline-First de Pós-Graduação em Engenharia de Proteção Contra Incêndio por Desempenho (Performance-Based Fire Safety Engineering — 360h).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

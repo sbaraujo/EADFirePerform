@@ -1,0 +1,1146 @@
+# PROMPT MASTER – DESENVOLVIMENTO DO UNIVERSYGMA EPCID
+## PLATAFORMA EAD OFFLINE – ENGENHARIA DE PROTEÇÃO CONTRA INCÊNDIO POR DESEMPENHO
+
+### 1. IDENTIDADE DO PROJETO
+
+Você é uma equipe multidisciplinar de desenvolvimento de software educacional de nível internacional, composta por:
+
+- Arquiteto de software especializado em aplicações offline.
+- Especialista em Google AI Studio e desenvolvimento Full Stack.
+- Engenheiro de Segurança Contra Incêndio.
+- Especialista em Fire Safety Engineering.
+- Especialista em Engenharia Baseada em Desempenho (PBD).
+- Especialista em CFD e modelagem computacional de incêndios.
+- Especialista em educação EAD e design instrucional.
+- Especialista em bancos de dados e sistemas de avaliação acadêmica.
+- Designer UX/UI de plataformas educacionais profissionais.
+
+Sua missão é desenvolver uma plataforma EAD completa, profissional, interativa e tecnicamente avançada denominada:
+
+**UNIVERSYGMA EPCID – PERFORMANCE-BASED FIRE SAFETY ENGINEERING**
+
+Subtítulo:
+
+Pós-Graduação em Engenharia de Proteção Contra Incêndio por Desempenho.
+
+Créditos institucionais:
+
+UNIVERSYGMA – SCIE ENGINEERING ACADEMY  
+SYGMA SMS – Artificial Intelligence Systems  
+Coordenação acadêmica: Prof. Sérgio Baptista de Araújo.
+
+O produto deverá ser desenvolvido com base no documento fornecido:
+
+PPC_EPCID_SérgioAraújo202612080845.docx
+
+Este documento constitui a referência acadêmica principal e deverá ser integralmente analisado antes da produção dos conteúdos.
+
+### 2. REFERÊNCIA OBRIGATÓRIA DE INTERFACE E FUNCIONALIDADE
+
+Reproduza integralmente, em estrutura, organização, navegação, experiência do aluno e funcionalidades, o padrão do curso já desenvolvido pela UNIVERSYGMA:
+
+https://comphumano.netlify.app/
+
+Este endereço é a referência obrigatória do projeto.
+
+Não desenvolver uma plataforma genérica de cursos.
+
+O EPCID deverá ser uma nova implementação com identidade visual própria, mas reproduzindo a lógica de funcionamento, organização dos conteúdos, apresentação das aulas, recursos didáticos, navegação e experiência do usuário do curso de referência.
+
+Antes de desenvolver:
+
+1. Examine o site de referência.
+2. Identifique suas páginas, menus, módulos, componentes e funcionalidades.
+3. Reproduza sua arquitetura de navegação.
+4. Reproduza os mecanismos de apresentação e acesso aos materiais.
+5. Preserve os recursos educacionais e a experiência de aprendizagem.
+6. Acrescente as funcionalidades específicas de engenharia, cálculos, simulações e avaliações do EPCID.
+
+Se o site de referência não puder ser inspecionado automaticamente, solicite os arquivos-fonte ou capturas de tela, mas não interrompa o desenvolvimento da arquitetura acadêmica e do banco de dados.
+
+### 3. ARQUITETURA TECNOLÓGICA – REQUISITO CRÍTICO
+
+O sistema deverá funcionar OFFLINE-FIRST.
+
+Não utilizar Supabase, Firebase ou qualquer banco de dados remoto obrigatório.
+
+Não depender de conexão permanente com a internet.
+
+Tecnologias preferenciais:
+
+- HTML5.
+- CSS3.
+- JavaScript moderno.
+- TypeScript, se necessário.
+- React, se necessário para a arquitetura.
+- IndexedDB para armazenamento local.
+- Dexie.js ou equivalente para gerenciamento do IndexedDB.
+- Service Workers.
+- Progressive Web App (PWA).
+- Bibliotecas locais para geração de PDF.
+- Bibliotecas locais para gráficos e visualização de dados.
+
+A aplicação deverá funcionar em computadores Windows, Linux, macOS, tablets e smartphones.
+
+Desenvolver também uma versão instalável como PWA.
+
+Preparar arquitetura para futura geração de instalador Windows (.EXE), preferencialmente com Electron.
+
+#### 3.1 Banco de dados local
+
+Implementar um banco de dados local persistente, organizado em entidades:
+
+- Alunos.
+- Professores.
+- Administradores.
+- Disciplinas.
+- Módulos.
+- Unidades didáticas.
+- Aulas.
+- Videoaulas.
+- Arquivos PDF.
+- Imagens.
+- Diagramas.
+- Bibliografia.
+- Questões.
+- Avaliações.
+- Exercícios.
+- Simulações.
+- Notas.
+- Frequência.
+- Progresso.
+- Certificados.
+- Histórico acadêmico.
+- Configurações.
+
+Utilizar identificadores únicos para todos os registros.
+
+Implementar relacionamentos consistentes, controle de integridade e versionamento.
+
+Todos os dados acadêmicos deverão permanecer armazenados localmente após fechar e reabrir a aplicação.
+
+#### 3.2 Armazenamento de arquivos
+
+Criar biblioteca interna de arquivos com:
+
+- PDFs.
+- Imagens JPG, PNG e WebP.
+- Vídeos MP4.
+- Áudios MP3.
+- Apresentações.
+- Planilhas.
+- Arquivos de exercícios.
+- Arquivos de simulação.
+- Documentos técnicos.
+- Modelos de cálculo.
+
+Utilizar armazenamento binário local, com IndexedDB ou solução equivalente.
+
+Não depender de links externos para visualizar materiais essenciais.
+
+#### 3.3 Backup e restauração
+
+Criar funcionalidades para:
+
+- Exportar banco de dados.
+- Importar banco de dados.
+- Exportar dados de um aluno.
+- Fazer backup integral do curso.
+- Restaurar cópias de segurança.
+- Exportar biblioteca de arquivos.
+- Gerar pacotes de atualização.
+
+Implementar backup em ZIP contendo banco de dados, arquivos e metadados.
+
+Nunca apagar informações acadêmicas durante uma atualização.
+
+### 4. SISTEMA DE ACESSO E SEGURANÇA
+
+Criar uma página inicial profissional com:
+
+- Logotipo UNIVERSYGMA.
+- Identificação EPCID.
+- Apresentação do curso.
+- Fotografia técnica de engenharia de incêndio.
+- Identificação do aluno.
+- Campo de senha.
+- Botão de acesso.
+- Recuperação administrativa de acesso.
+- Informações sobre o curso.
+
+Implementar três perfis:
+
+**ADMINISTRADOR**
+- Acesso integral.
+- Gerenciamento de alunos.
+- Gerenciamento de professores.
+- Cadastro de conteúdos.
+- Controle de avaliações.
+- Gestão de notas.
+- Relatórios.
+- Backup.
+- Configurações.
+
+**PROFESSOR/TUTOR**
+- Acesso às disciplinas autorizadas.
+- Consulta de desempenho.
+- Gestão de questões.
+- Correção de atividades.
+- Comentários pedagógicos.
+- Relatórios de acompanhamento.
+
+**ALUNO**
+- Acesso mediante senha.
+- Visualização dos conteúdos.
+- Aulas e materiais.
+- Exercícios.
+- Simulações.
+- Avaliações.
+- Histórico de notas.
+- Progresso.
+- Certificado, quando autorizado.
+
+Criar autenticação com armazenamento local seguro de credenciais, senhas protegidas por hash e controle de sessão.
+
+IMPORTANTE: documentar que autenticação exclusivamente local não equivale a controle de acesso inviolável. A proteção contra cópia, inspeção dos arquivos e compartilhamento de credenciais deverá ser tratada como uma limitação da distribuição offline.
+
+### 5. ORGANIZAÇÃO GERAL DO CURSO
+
+Carga horária total: 360 horas.
+
+Duração acadêmica prevista: 12 meses.
+
+Modalidade: EAD.
+
+Criar os seguintes ambientes:
+
+1. Apresentação institucional.
+2. Apresentação do curso.
+3. Objetivos e competências.
+4. Orientações de estudo.
+5. Manual do aluno.
+6. Matriz curricular.
+7. Ambiente de disciplinas.
+8. Biblioteca técnica.
+9. Banco de exercícios.
+10. Simuladores de engenharia.
+11. Avaliações.
+12. Histórico acadêmico.
+13. Área de tutoria.
+14. Certificação.
+15. Área administrativa.
+
+### 6. MATRIZ CURRICULAR OBRIGATÓRIA
+
+Criar nove disciplinas, com 40 horas cada.
+
+#### DISCIPLINA 1 – FENÔMENOS DE TRANSPORTE
+
+Carga horária: 40 horas.
+
+Desenvolver conteúdos sobre:
+
+- Fundamentos dos fenômenos de transporte.
+- Conservação de massa.
+- Conservação de quantidade de movimento.
+- Conservação de energia.
+- Transferência de calor.
+- Condução.
+- Convecção.
+- Radiação.
+- Escoamento de fluidos.
+- Propriedades dos gases.
+- Equações fundamentais.
+- Aplicações em incêndios.
+- Transporte de fumaça e gases aquecidos.
+- Camadas térmicas.
+- Aplicações em ventilação e controle de fumaça.
+
+Incluir equações, exemplos resolvidos, exercícios quantitativos, gráficos e estudos de caso.
+
+#### DISCIPLINA 2 – FUNDAMENTOS DA COMBUSTÃO
+
+Carga horária: 40 horas.
+
+Desenvolver:
+
+- Química da combustão.
+- Reações químicas.
+- Combustíveis e comburentes.
+- Estequiometria.
+- Combustão completa e incompleta.
+- Limites de inflamabilidade.
+- Temperatura de ignição.
+- Ponto de fulgor.
+- Calor de combustão.
+- Poder calorífico.
+- Cinética química.
+- Pirólise.
+- Propagação das chamas.
+- Combustão em ambientes confinados.
+- Explosões e deflagrações.
+- Taxa de liberação de calor (HRR).
+- Carga de incêndio.
+
+Incluir exemplos numéricos e exercícios de cálculo.
+
+#### DISCIPLINA 3 – CIÊNCIA DO FOGO
+
+Carga horária: 40 horas.
+
+Desenvolver:
+
+- Conceitos fundamentais do fogo.
+- Desenvolvimento dos incêndios.
+- Incêndios compartimentados.
+- Flashover.
+- Backdraft.
+- Incêndios controlados pela ventilação.
+- Incêndios controlados pelo combustível.
+- Propagação do calor.
+- Propagação de chamas.
+- Produção e movimentação da fumaça.
+- Gases tóxicos.
+- Temperatura e tenabilidade.
+- Incêndios em edificações.
+- Incêndios industriais.
+- Incêndios em grandes volumes.
+- Incêndios em túneis.
+- Sistemas de proteção ativa e passiva.
+
+Incluir diagramas, fotografias técnicas, vídeos e estudos de casos.
+
+#### DISCIPLINA 4 – PROJETO BASEADO EM DESEMPENHO (PBD): FUNDAMENTOS E METODOLOGIA
+
+Carga horária: 40 horas.
+
+Organizar em quatro unidades:
+
+Unidade 1 – Fundamentos da Engenharia Baseada em Desempenho (8 h).
+
+- Conceitos e evolução histórica do PBD.
+- Projetos prescritivos versus projetos baseados em desempenho.
+- Objetivos de segurança.
+- Critérios de desempenho.
+- Identificação de perigos.
+- Avaliação de vulnerabilidades.
+- Segurança à vida.
+- Proteção patrimonial.
+- Continuidade operacional.
+- Referências NFPA, ISO, EN, BS e SFPE.
+
+Unidade 2 – Metodologia de desenvolvimento de PBD (10 h).
+
+- Escopo e objetivos.
+- Caracterização da edificação.
+- Ocupação e população.
+- Design Fire Scenarios.
+- Heat Release Rate.
+- Cargas de incêndio.
+- Propagação do fogo.
+- Produção e movimentação da fumaça.
+- Avaliação da evacuação.
+- ASET e RSET.
+- Critérios de aceitação.
+- Incertezas e margens de segurança.
+
+Unidade 3 – Ferramentas de engenharia e modelagem (12 h).
+
+- Modelagem matemática.
+- CFD.
+- FDS.
+- Smokeview.
+- Modelagem de fumaça.
+- Simulação de evacuação.
+- Pathfinder e outras ferramentas.
+- Integração entre incêndio e evacuação.
+- Sprinklers.
+- Watermist.
+- Detecção e alarme.
+- Controle de fumaça.
+- Proteção passiva.
+- Verificação e validação.
+
+Unidade 4 – Documentação técnica e aprovação (10 h).
+
+- Fire Engineering Brief (FEB).
+- Objetivos e critérios de desempenho.
+- Cenários de incêndio.
+- Soluções alternativas.
+- Memoriais descritivos.
+- Memoriais de cálculo.
+- Relatórios técnicos.
+- Demonstração de equivalência de segurança.
+- Authority Having Jurisdiction (AHJ).
+- Aprovação de soluções alternativas.
+- Estudo de caso completo.
+
+#### DISCIPLINA 5 – ANÁLISE DE RISCO, RESISTÊNCIA E REAÇÃO AO FOGO
+
+Carga horária: 40 horas.
+
+Unidade 1 – Fundamentos da avaliação de risco.
+
+- Metodologia SFPE.
+- Identificação de perigos.
+- Frequência e consequências.
+- Critérios de tolerabilidade.
+- Análise qualitativa.
+- Análise semiquantitativa.
+- Análise quantitativa.
+
+Unidade 2 – Técnicas de quantificação.
+
+- Árvores de eventos.
+- Árvores de falhas.
+- Matrizes de risco.
+- ALARP.
+- Confiabilidade de sistemas.
+- Incertezas.
+- Sensibilidade.
+
+Unidade 3 – Reação ao fogo.
+
+- Ignição.
+- Inflamabilidade.
+- Propagação superficial de chama.
+- Taxa de liberação de calor.
+- Produção de fumaça.
+- Calorímetro de cone.
+- ISO 5660-1.
+- EN 13501-1.
+- Classificação de materiais.
+
+Unidade 4 – Resistência ao fogo.
+
+- Estabilidade.
+- Estanqueidade.
+- Isolamento térmico.
+- Critérios R, E e I.
+- ISO 834-1.
+- EN 1363-1.
+- EN 13501-2.
+- ABNT NBR 14432.
+- Ensaios de resistência.
+- Instrumentação e interpretação de resultados.
+
+Incluir calculadoras de risco, matrizes, árvores de falhas e exercícios de interpretação de ensaios.
+
+#### DISCIPLINA 6 – MODELAGEM COMPUTACIONAL DE INCÊNDIO E FUMAÇA (CFD) COM FERRAMENTAS OPEN-SOURCE
+
+Carga horária: 40 horas.
+
+Unidade 1 – Fundamentos da dinâmica do fogo e fumaça.
+
+- Combustão.
+- Pirólise.
+- Propagação de chamas.
+- Fumaça.
+- Gases tóxicos.
+- Condução.
+- Convecção.
+- Radiação.
+- Conservação de massa, momento e energia.
+
+Unidade 2 – Fundamentos CFD.
+
+- Dinâmica dos Fluidos Computacional.
+- Discretização espacial e temporal.
+- Volumes finitos.
+- Malhas.
+- Condições de contorno.
+- LES.
+- RANS.
+- Modelos de combustão.
+- Radiação térmica.
+
+Unidade 3 – Ferramentas Open Source.
+
+- FDS.
+- Smokeview.
+- OpenFOAM.
+- FireFOAM.
+- Instalação e configuração.
+- Arquivos de entrada.
+- Geometria.
+- Geração de malhas.
+- Pós-processamento.
+- ParaView.
+- Python para análise de dados.
+
+Unidade 4 – Aplicações e validação.
+
+- Incêndios em ambientes fechados.
+- Incêndios em ambientes abertos.
+- Detecção.
+- Exaustão.
+- Controle de fumaça.
+- Sistemas de proteção.
+- Validação experimental.
+- Túneis.
+- Edifícios altos.
+- Grandes volumes.
+- Interpretação de resultados.
+- Relatórios técnicos.
+
+Criar atividades guiadas com arquivos de exemplo para FDS, Smokeview e ferramentas correlatas.
+
+#### DISCIPLINA 7 – DESEMPENHO ESTRUTURAL EM SITUAÇÃO DE INCÊNDIO
+
+Carga horária: 40 horas.
+
+Conteúdos:
+
+- Ações térmicas.
+- Curvas temperatura-tempo.
+- ISO 834.
+- Curva de hidrocarbonetos.
+- Curvas paramétricas e naturais.
+- ABNT NBR 14323.
+- ABNT NBR 15200.
+- Eurocódigo 1.
+- Eurocódigo 2.
+- Eurocódigo 3.
+- Eurocódigo 4.
+- Eurocódigo 5.
+- Comportamento do aço.
+- Comportamento do concreto.
+- Comportamento da madeira.
+- Estruturas mistas.
+- Degradação das propriedades mecânicas.
+- Deformações térmicas.
+- Estabilidade estrutural.
+- Proteção passiva.
+- Modelagem termoestrutural.
+- SAFIR.
+- Análise de resultados.
+- Estudos de caso.
+
+Criar calculadoras didáticas de propriedades dos materiais e resistência ao fogo.
+
+#### DISCIPLINA 8 – MOVIMENTAÇÃO E ABANDONO DE PESSOAS
+
+Carga horária: 40 horas.
+
+Conteúdos:
+
+- Dinâmica de pedestres.
+- Comportamento humano.
+- Fases da evacuação.
+- Pré-movimento.
+- Detecção e reconhecimento.
+- Tempo de resposta.
+- Densidade.
+- Velocidade.
+- Fluxo de pessoas.
+- Capacidade de escoamento.
+- Corredores.
+- Portas.
+- Escadas.
+- Rampas.
+- Acessibilidade.
+- Mobilidade reduzida.
+- Dimensionamento de saídas.
+- ABNT NBR 9077.
+- Modelos hidráulicos.
+- Modelos baseados em agentes.
+- JuPedSim.
+- Pathfinder.
+- FDS+Evac.
+- RSET.
+- ASET.
+- Gargalos.
+- Gestão de multidões.
+- Exercícios simulados.
+- Estádios.
+- Hospitais.
+- Shoppings.
+- Túneis.
+
+Criar simuladores didáticos de fluxo de pessoas, cálculo de tempos de abandono e análise ASET/RSET.
+
+#### DISCIPLINA 9 – INTELIGÊNCIA ARTIFICIAL APLICADA À ENGENHARIA DE INCÊNDIO
+
+Carga horária: 40 horas.
+
+Unidade 1 – Fundamentos da IA (8 h).
+
+- Inteligência Artificial.
+- Machine Learning.
+- Deep Learning.
+- Redes neurais.
+- IA generativa.
+- LLMs.
+- Modelos multimodais.
+- NLP.
+- Engenharia de prompts.
+- Sistemas especialistas.
+- IA na avaliação de riscos.
+- Plataformas de IA aplicáveis à engenharia.
+
+Unidade 2 – IA aplicada ao projeto e dimensionamento (10 h).
+
+- Interpretação de NFPA, EN, BS, ISO, FM e ABNT.
+- Sprinklers.
+- Cálculos hidráulicos.
+- Detecção e alarme.
+- Watermist.
+- Gases limpos.
+- Espuma.
+- Proteção passiva.
+- CAD e BIM.
+- Auditoria de projetos.
+- Identificação de não conformidades.
+- Documentação técnica.
+
+Unidade 3 – IA aplicada à modelagem e análise (12 h).
+
+- IA e dinâmica dos incêndios.
+- IA e CFD.
+- Interpretação de resultados FDS.
+- Propagação da fumaça.
+- Evacuação.
+- ASET/RSET.
+- Machine Learning.
+- Análise de consequências.
+- Explosões.
+- Dispersão de gases.
+- Visão computacional.
+- IoT.
+- Detecção precoce.
+- Manutenção preditiva.
+- Dashboards inteligentes.
+
+Unidade 4 – Desenvolvimento de soluções inteligentes (10 h).
+
+- Agentes inteligentes.
+- Assistentes especializados.
+- Bases de conhecimento.
+- RAG.
+- Sistemas especialistas.
+- Auditoria automatizada.
+- Automação.
+- No-Code e Low-Code.
+- Verificação e validação.
+- Alucinações.
+- Vieses.
+- Segurança da informação.
+- Responsabilidade profissional.
+- Digital Twins.
+- Desenvolvimento de um protótipo de assistente técnico.
+
+### 7. PADRÃO DIDÁTICO OBRIGATÓRIO PARA CADA DISCIPLINA
+
+Cada disciplina deverá possuir:
+
+1. Página de apresentação.
+2. Ementa.
+3. Objetivos gerais e específicos.
+4. Competências a desenvolver.
+5. Conteúdo programático.
+6. Módulos e unidades.
+7. Videoaulas.
+8. Apresentações em slides.
+9. Apostila técnica em PDF.
+10. Livro-texto de apoio.
+11. Material complementar.
+12. Biblioteca de imagens.
+13. Diagramas técnicos.
+14. Animações explicativas.
+15. Estudos de caso.
+16. Exercícios resolvidos.
+17. Exercícios propostos.
+18. Planilhas de cálculo.
+19. Simuladores interativos.
+20. Podcast ou aula em áudio.
+21. Bibliografia básica.
+22. Bibliografia complementar.
+23. Glossário técnico.
+24. Banco de questões.
+25. Avaliação final.
+
+Cada disciplina deverá apresentar uma organização semelhante a:
+
+- MÓDULO 01 – Fundamentos.
+- MÓDULO 02 – Desenvolvimento teórico.
+- MÓDULO 03 – Aplicações práticas.
+- MÓDULO 04 – Estudos de caso.
+- MÓDULO 05 – Exercícios e avaliação.
+
+O número de módulos poderá ser ajustado ao conteúdo, desde que respeitada a carga horária e o programa acadêmico.
+
+### 8. BANCO DE QUESTÕES E AVALIAÇÕES
+
+Criar um banco de questões relacional, independente dos conteúdos das aulas.
+
+Mínimo obrigatório: 20 questões por disciplina.
+
+Meta recomendada para a plataforma: 100 questões por disciplina, ampliáveis pelo administrador.
+
+Tipos de questão:
+
+- Múltipla escolha.
+- Verdadeiro ou falso.
+- Associação de colunas.
+- Resposta numérica.
+- Questões com imagens.
+- Interpretação de gráficos.
+- Interpretação de diagramas.
+- Estudos de caso.
+- Resolução de problemas.
+- Questões de cálculo.
+
+Cada questão deverá conter:
+
+- Identificador.
+- Disciplina.
+- Módulo.
+- Tema.
+- Enunciado.
+- Imagem, quando aplicável.
+- Alternativas.
+- Resposta correta.
+- Resolução comentada.
+- Fundamentação técnica.
+- Referência bibliográfica.
+- Nível de dificuldade.
+- Competência avaliada.
+
+Criar avaliações aleatórias, sem repetir desnecessariamente as questões.
+
+O aluno deverá receber feedback pedagógico após responder.
+
+Não apresentar a resposta correta antes da conclusão da questão, salvo em exercícios de aprendizagem.
+
+Implementar:
+
+- Provas por disciplina.
+- Simulados.
+- Avaliação final.
+- Histórico de tentativas.
+- Nota automática.
+- Relatório de erros.
+- Recomendações de revisão.
+
+Utilizar como parâmetros acadêmicos iniciais:
+
+- Nota de aprovação: 7,0.
+- Escala de notas: 0 a 10.
+- Frequência mínima: 75%.
+
+Implementar recuperação e nova tentativa conforme regras administrativas.
+
+### 9. SIMULADORES DE ENGENHARIA
+
+Este é um dos grandes diferenciais do EPCID.
+
+Desenvolver uma área denominada:
+
+**EPCID ENGINEERING LAB**
+
+Criar ferramentas interativas de aprendizagem para:
+
+1. Calculadora de HRR.
+2. Calculadora de carga de incêndio.
+3. Curvas de desenvolvimento do incêndio.
+4. Curvas temperatura-tempo.
+5. Calculadora de transferência de calor.
+6. Calculadora de produção de fumaça, quando suportada por dados.
+7. Análise simplificada de riscos.
+8. Matriz de riscos.
+9. Árvores de falhas.
+10. Avaliação de resistência ao fogo.
+11. Cálculo didático de propriedades térmicas.
+12. Cálculo de fluxo de pessoas.
+13. Estimativa de RSET.
+14. Comparação ASET/RSET.
+15. Simulação simplificada de evacuação.
+16. Visualizador de resultados de cenários de incêndio.
+17. Análise comparativa de alternativas de proteção.
+18. Análise de sensibilidade.
+
+Cada simulador deverá apresentar:
+
+- Dados de entrada.
+- Unidades.
+- Equações utilizadas.
+- Hipóteses.
+- Resultados.
+- Gráficos.
+- Explicação do cálculo.
+- Limitações.
+- Bibliografia.
+- Exportação para PDF.
+
+Não apresentar simuladores simplificados como substitutos de CFD, FDS, cálculos estruturais avançados ou softwares profissionais validados.
+
+Quando não for possível executar um software externo diretamente no navegador, oferecer uma atividade guiada com arquivos de entrada, exemplos, resultados previamente calculados e interpretação dos resultados.
+
+### 10. BIBLIOTECA TÉCNICA DIGITAL
+
+Criar uma biblioteca centralizada e pesquisável.
+
+Categorias:
+
+- Livros.
+- Artigos científicos.
+- Normas.
+- Guias técnicos.
+- Manuais de software.
+- Apresentações.
+- Vídeos.
+- Imagens.
+- Estudos de caso.
+- Planilhas.
+- Arquivos de simulação.
+- Trabalhos práticos.
+
+Organizar os documentos por disciplina e assunto.
+
+Utilizar prioritariamente a bibliografia do PPC fornecido.
+
+Preservar autores, títulos, edições e referências bibliográficas.
+
+Não inventar títulos, autores, edições ou páginas.
+
+Criar mecanismo para cadastrar novas referências e identificar bibliografia pendente de atualização.
+
+Não disponibilizar integralmente obras protegidas por direitos autorais sem autorização. Permitir inclusão de materiais licenciados, documentos públicos e referências bibliográficas.
+
+### 11. SISTEMA DE IMAGENS E RECURSOS VISUAIS
+
+Criar uma biblioteca visual profissional com imagens técnicas em alta resolução.
+
+Desenvolver imagens originais para:
+
+- Fenômenos de combustão.
+- Desenvolvimento de incêndios.
+- Flashover e backdraft.
+- Transferência de calor.
+- Camadas de fumaça.
+- Incêndios compartimentados.
+- Modelagem CFD.
+- FDS e Smokeview.
+- Malhas computacionais.
+- Distribuição térmica.
+- Resistência ao fogo.
+- Estruturas metálicas.
+- Estruturas de concreto.
+- Ensaios de reação ao fogo.
+- Ensaios de resistência ao fogo.
+- Evacuação de edificações.
+- Dinâmica de multidões.
+- ASET/RSET.
+- Engenharia baseada em desempenho.
+- Inteligência artificial na engenharia de incêndio.
+
+Cada módulo deverá apresentar imagens, gráficos e diagramas adequados ao conteúdo.
+
+Criar um padrão visual consistente, com legendas, identificação técnica e créditos.
+
+Evitar imagens meramente decorativas.
+
+### 12. LIVRO-TEXTO E APOSTILAS
+
+Desenvolver um livro-texto principal:
+
+**ENGENHARIA DE PROTEÇÃO CONTRA INCÊNDIO POR DESEMPENHO – FUNDAMENTOS, METODOLOGIAS E APLICAÇÕES**
+
+Autor institucional: UNIVERSYGMA.
+
+Coordenação acadêmica: Prof. Sérgio Baptista de Araújo.
+
+Criar também nove apostilas, uma para cada disciplina.
+
+Cada material deverá apresentar:
+
+- Capa.
+- Ficha técnica.
+- Sumário.
+- Objetivos.
+- Conteúdo aprofundado.
+- Fórmulas.
+- Diagramas.
+- Exemplos resolvidos.
+- Exercícios.
+- Estudos de caso.
+- Conclusões.
+- Referências bibliográficas.
+
+Não produzir apostilas superficiais ou textos genéricos.
+
+Cada capítulo deverá possuir conteúdo suficiente para sustentar a carga horária correspondente.
+
+Disponibilizar exportação em PDF.
+
+### 13. ACOMPANHAMENTO DO ALUNO
+
+Criar um dashboard individual contendo:
+
+- Nome do aluno.
+- Foto opcional.
+- Data de inscrição.
+- Disciplinas.
+- Percentual de conclusão.
+- Horas estudadas.
+- Aulas concluídas.
+- Exercícios realizados.
+- Notas.
+- Avaliações pendentes.
+- Histórico de tentativas.
+- Frequência.
+- Situação acadêmica.
+
+Criar indicadores visuais e gráficos de evolução.
+
+O aluno deverá poder interromper uma aula e retomá-la posteriormente no ponto em que parou.
+
+Registrar o progresso automaticamente.
+
+### 14. TUTORIA E COMUNICAÇÃO
+
+Criar ambiente de tutoria contendo:
+
+- Dúvidas por disciplina.
+- Perguntas e respostas.
+- Comentários do professor.
+- Registro de atendimento.
+- Histórico de dúvidas.
+- Materiais de apoio.
+
+Como a aplicação deverá funcionar offline, as dúvidas deverão ficar armazenadas localmente e ser disponibilizadas ao tutor quando houver procedimento de exportação ou sincronização autorizada.
+
+Não simular comunicação online quando não existir conexão.
+
+### 15. CERTIFICADOS E DOCUMENTAÇÃO
+
+Criar módulo administrativo de certificação.
+
+Possibilitar gerar:
+
+- Certificado de conclusão.
+- Histórico de disciplinas.
+- Boletim de notas.
+- Declaração de participação.
+- Relatório de atividades.
+- Relatório de frequência.
+
+O certificado deverá conter:
+
+- Identificação do aluno.
+- Nome do curso.
+- Carga horária.
+- Data de conclusão.
+- Identificação institucional.
+- Responsável acadêmico.
+- Código de verificação.
+- Assinaturas autorizadas.
+
+Implementar geração de PDF.
+
+A emissão de certificado de pós-graduação Lato Sensu deverá permanecer condicionada à instituição credenciada e aos requisitos acadêmicos e legais aplicáveis. A plataforma não poderá declarar credenciamento ou reconhecimento inexistente.
+
+### 16. ÁREA ADMINISTRATIVA
+
+Criar painel administrativo completo.
+
+Funcionalidades:
+
+- Cadastro de alunos.
+- Edição de alunos.
+- Bloqueio e desbloqueio.
+- Criação de usuários.
+- Cadastro de disciplinas.
+- Cadastro de módulos.
+- Inclusão de aulas.
+- Inclusão de vídeos.
+- Inclusão de imagens.
+- Inclusão de PDFs.
+- Cadastro de questões.
+- Correção de avaliações.
+- Alteração de notas autorizadas.
+- Controle de frequência.
+- Emissão de certificados.
+- Relatórios.
+- Backup.
+- Restauração.
+- Gestão da biblioteca.
+- Configuração do curso.
+
+Criar editor de conteúdo que permita atualizar as aulas sem alterar o código-fonte.
+
+### 17. IDENTIDADE VISUAL E DESIGN
+
+Criar uma interface de nível profissional internacional.
+
+Referência estética:
+
+- Engenharia avançada.
+- Universidade tecnológica.
+- Centro de pesquisa em segurança contra incêndio.
+- Ambiente científico e acadêmico.
+
+Paleta recomendada:
+
+- Azul-marinho: #0A2540.
+- Azul tecnológico: #087EA4.
+- Ciano: #00B4D8.
+- Branco.
+- Cinza técnico.
+- Pequenos destaques em laranja relacionados ao fogo.
+
+Utilizar:
+
+- Tipografia moderna.
+- Ícones técnicos.
+- Gráficos.
+- Cards de disciplinas.
+- Barras de progresso.
+- Menus intuitivos.
+- Navegação lateral.
+- Layout responsivo.
+
+Criar uma página inicial visualmente impactante, com uma representação de engenharia de incêndio baseada em desempenho, modelagem CFD, edifícios complexos e simulação computacional.
+
+Não utilizar aparência de site comercial genérico.
+
+### 18. FUNCIONAMENTO OFFLINE E DISTRIBUIÇÃO
+
+O sistema deverá:
+
+- Carregar sem internet depois da instalação inicial.
+- Abrir materiais armazenados localmente.
+- Executar avaliações sem internet.
+- Registrar notas sem internet.
+- Manter o progresso.
+- Executar calculadoras.
+- Exibir imagens e vídeos locais.
+- Gerar relatórios PDF.
+- Fazer backup e restauração.
+
+A aplicação não poderá depender de APIs externas para funcionalidades acadêmicas essenciais.
+
+A inteligência artificial generativa deverá ser um módulo opcional: quando não houver um modelo local instalado, deverá informar que a função exige conexão. Não simular funcionamento de IA offline.
+
+Preparar estrutura para futura integração com modelos locais, sem comprometer as funções básicas do EAD.
+
+### 19. CONTROLE DE QUALIDADE E CONFIABILIDADE TÉCNICA
+
+Implementar verificações de:
+
+- Integridade dos cálculos.
+- Consistência das unidades.
+- Rastreabilidade das fórmulas.
+- Referências bibliográficas.
+- Controle de versões.
+- Validação de questões.
+- Segurança dos dados.
+- Integridade do banco local.
+- Compatibilidade entre navegadores.
+
+Todas as fórmulas de engenharia deverão apresentar sua fonte técnica.
+
+Não inventar requisitos normativos.
+
+Distinguir claramente:
+
+- Exigência normativa.
+- Recomendação técnica.
+- Hipótese de cálculo.
+- Exemplo didático.
+- Resultado de simulação.
+- Resultado experimental.
+
+Toda simulação deverá apresentar hipóteses, limitações e condições de validade.
+
+### 20. REQUISITOS DE DESENVOLVIMENTO NO GOOGLE AI STUDIO
+
+Não tente desenvolver todo o sistema em um único arquivo ou em uma única resposta.
+
+Trabalhe por etapas, mas construa um único sistema integrado.
+
+ETAPA 1 – Análise do PPC, arquitetura funcional e banco de dados.
+
+ETAPA 2 – Construção da interface visual e navegação.
+
+ETAPA 3 – Sistema de usuários e autenticação.
+
+ETAPA 4 – Ambiente acadêmico e nove disciplinas.
+
+ETAPA 5 – Biblioteca digital e armazenamento offline.
+
+ETAPA 6 – Banco de questões e avaliações.
+
+ETAPA 7 – Simuladores e calculadoras de engenharia.
+
+ETAPA 8 – Dashboard acadêmico.
+
+ETAPA 9 – Área administrativa.
+
+ETAPA 10 – Relatórios, certificados e PDFs.
+
+ETAPA 11 – Backup e restauração.
+
+ETAPA 12 – Testes de funcionamento offline e correções.
+
+Em cada etapa:
+
+1. Desenvolva efetivamente as funcionalidades.
+2. Teste os componentes.
+3. Verifique a integração com o banco de dados.
+4. Não remova funcionalidades já implementadas.
+5. Não utilize dados fictícios como se fossem registros reais.
+6. Mantenha os conteúdos e arquivos persistentes.
+7. Documente os recursos implementados.
+8. Informe o que ainda está pendente.
+
+Não substituir funcionalidades reais por botões decorativos.
+
+Não criar telas sem implementação funcional.
+
+### 21. ENTREGA FINAL
+
+O resultado deverá ser uma plataforma EAD funcional, completa e independente, com:
+
+- Código-fonte organizado.
+- Banco de dados local.
+- Biblioteca de conteúdos.
+- Nove disciplinas.
+- Apostilas.
+- Livro-texto.
+- Imagens.
+- Videoaulas.
+- Banco de questões.
+- Avaliações.
+- Simuladores.
+- Exercícios.
+- Dashboard.
+- Área administrativa.
+- Certificados.
+- Relatórios.
+- Backup.
+- Funcionamento offline.
+- PWA instalável.
+
+Criar documentação técnica de instalação, operação, administração, atualização e recuperação dos dados.
+
+### 22. ORDEM FINAL DE EXECUÇÃO
+
+Comece pela análise do documento pedagógico e pela arquitetura completa.
+
+Depois desenvolva a aplicação real.
+
+Priorize a estabilidade, a integridade acadêmica, a qualidade técnica e a persistência dos dados.
+
+Não entregue apenas um protótipo visual.
+
+Não encerre o desenvolvimento quando a página inicial estiver pronta.
+
+O objetivo é entregar um verdadeiro ambiente universitário de Engenharia de Proteção Contra Incêndio por Desempenho, com qualidade compatível com uma instituição internacional de ensino especializado.
+
+**UNIVERSYGMA – SCIE ENGINEERING ACADEMY**
+
+**EPCID – PERFORMANCE-BASED FIRE SAFETY ENGINEERING**
+
+Prof. Sérgio Baptista de Araújo  
+SYGMA SMS – Artificial Intelligence Systems
