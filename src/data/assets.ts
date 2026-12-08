@@ -1,5 +1,11 @@
 export const UNIVERSYGMA_LOGO = '/assets/aistudio/Logo_Universygma_ed321ff3.png';
 
+export const OFFICIAL_TEXTBOOK_PDF_URL =
+  '/assets/aistudio/UNIVERSYGMA_EPCID_Livro_Texto_Completo_v2026.2.1_CORRIGIDO_bdb19b0e.pdf';
+
+export const OFFICIAL_TEXTBOOK_PDF_FILENAME =
+  'UNIVERSYGMA_EPCID_Livro_Texto_Completo_v2026.2.1_CORRIGIDO.pdf';
+
 export const EPCID_IMAGES = {
   logo: UNIVERSYGMA_LOGO,
   heroCfd: '/src/assets/images/hero_epcid_cfd_1796722925525.jpg',

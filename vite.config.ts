@@ -54,8 +54,8 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,jfif,webp,woff,woff2}'],
+          maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,jfif,webp,woff,woff2,pdf}'],
           globIgnores: ['**/Paste_December*'],
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/assets\//, /^\/src\/assets\//],

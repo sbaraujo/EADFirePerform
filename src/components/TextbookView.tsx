@@ -1,6 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { BookOpen, BookText, Download, FileText, Printer } from 'lucide-react';
-import { VISUAL_GALLERY_META } from '../data/assets';
+import {
+  OFFICIAL_TEXTBOOK_PDF_FILENAME,
+  OFFICIAL_TEXTBOOK_PDF_URL,
+  VISUAL_GALLERY_META,
+} from '../data/assets';
 import type {
   BibliographyItem,
   CourseModule,
@@ -11,7 +15,6 @@ import type {
 } from '../types/epcid';
 import {
   exportApostilaPdf,
-  exportTextbookPdf,
   exportUserManualPdf,
 } from '../utils/pdfGenerator';
 import { renderFormulaCardPng } from '../utils/pdfImageRenderer';
@@ -32,7 +35,6 @@ export const TextbookView: React.FC<TextbookViewProps> = ({
   modules,
   lessons,
   bibliography,
-  glossary = [],
 }) => {
   const sorted = useMemo(
     () => disciplines.slice().sort((a, b) => a.order - b.order),
@@ -109,22 +111,33 @@ export const TextbookView: React.FC<TextbookViewProps> = ({
     if (exporting) return;
     setExportError(null);
     setExporting('book');
-    setProgressPct(2);
-    setProgressLabel('Preparando publicação do Livro-Texto completo...');
+    setProgressPct(25);
+    setProgressLabel('Preparando download do Livro-Texto completo (PDF)...');
     await yieldFrame();
     try {
-      await exportTextbookPdf(sorted, modules, lessons, bibliography, settings, {
-        glossary,
-        onProgress: (pct, label) => {
-          setProgressPct(pct);
-          setProgressLabel(label);
-        },
-      });
+      const response = await fetch(OFFICIAL_TEXTBOOK_PDF_URL);
+      const contentType = response.headers.get('content-type') || '';
+      if (!response.ok || contentType.includes('text/html')) {
+        throw new Error('Arquivo PDF do Livro-Texto não encontrado.');
+      }
+      setProgressPct(75);
+      setProgressLabel('Carregando arquivo PDF...');
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = OFFICIAL_TEXTBOOK_PDF_FILENAME;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 10_000);
+      setProgressPct(100);
+      setProgressLabel('Download iniciado.');
     } catch (err) {
       setExportError(
         err instanceof Error
-          ? `Falha ao gerar PDF do Livro-Texto: ${err.message}`
-          : 'Falha inesperada ao gerar PDF do Livro-Texto.'
+          ? `Falha ao baixar PDF do Livro-Texto: ${err.message}`
+          : 'Falha inesperada ao baixar PDF do Livro-Texto.'
       );
     } finally {
       setExporting(null);
